@@ -1,0 +1,30 @@
+{
+  "name": "burnmd",
+  "version": "0.1.0",
+  "description": "A beautiful Markdown to PDF converter",
+  "main": "dist/cli.js",
+  "bin": {
+    "burnmd": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "dev": "ts-node src/cli.ts"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-emoji": "^3.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "puppeteer": "^22.6.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.1",
+    "@types/markdown-it-emoji": "^2.0.4",
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "keywords": ["markdown", "pdf", "converter", "cli"],
+  "license": "MIT"
+}
