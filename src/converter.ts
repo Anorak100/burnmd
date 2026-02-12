@@ -1,7 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
 import MarkdownIt from "markdown-it";
-import { taskLists } from "@hedgedoc/markdown-it-plugins";
+import { tasklist } from "@mdit/plugin-tasklist";
+
 import puppeteer from "puppeteer";
 import { styles } from "./styles";
 
@@ -35,13 +36,9 @@ export async function convertMarkdownToPdf(
         linkify: true,
         typographer: true
     });
+md.use(tasklist, { disabled: false, label: true });
 
-    md.use(taskLists, {
-        label: true,
-        labelAfter: true,
-        lineNumber: true,
-        enabled: true
-    });
+    
 
     // Render markdown to HTML
     let htmlBody = md.render(markdown);
