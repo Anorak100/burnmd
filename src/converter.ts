@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import MarkdownIt from "markdown-it";
-import { full as emoji } from 'markdown-it-emoji';
+import { taskLists } from "@hedgedoc/markdown-it-plugins";
 import puppeteer from "puppeteer";
 import { styles } from "./styles";
 
@@ -36,8 +36,12 @@ export async function convertMarkdownToPdf(
         typographer: true
     });
 
-    // Enable plugins
-    md.use(emoji);
+    md.use(taskLists, {
+        label: true,
+        labelAfter: true,
+        lineNumber: true,
+        enabled: true
+    });
 
     // Render markdown to HTML
     let htmlBody = md.render(markdown);
@@ -57,7 +61,11 @@ export async function convertMarkdownToPdf(
     // Launch Puppeteer and generate PDF
     const browser = await puppeteer.launch({
         headless: true,
-        args: ["--no-sandbox", "--disable-setuid-sandbox", "--allow-file-access-from-files"]
+        args: [
+            "--no-sandbox",
+            "--disable-setuid-sandbox",
+            "--allow-file-access-from-files"
+        ]
     });
 
     try {

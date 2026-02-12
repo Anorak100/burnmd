@@ -14,8 +14,7 @@
   "dependencies": {
     "commander": "^12.0.0",
     "markdown-it": "^14.1.0",
-    "markdown-it-emoji": "^3.0.0",
-    
+"@hedgedoc/markdown-it-plugins": "2.1.4",
     "puppeteer": "^22.6.0"
   },
   "devDependencies": {
