@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import MarkdownIt from "markdown-it";
-import emoji from "markdown-it-emoji";
+import { full as emoji } from 'markdown-it-emoji';
 import puppeteer from "puppeteer";
 import { styles } from "./styles";
 
