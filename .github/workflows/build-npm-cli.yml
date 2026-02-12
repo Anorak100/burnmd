@@ -1,0 +1,44 @@
+name: Generate Heirs PDFs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout BurnMD (Tool)
+        uses: actions/checkout@v4
+        with:
+          path: tool
+
+      - name: Checkout Heirs (Assets)
+        uses: actions/checkout@v4
+        with:
+          repository: Anorak100/heirs
+          token: ${{ secrets.MY_GH_TOKEN }}
+          path: content
+
+      - name: Build Tool
+        run: |
+          cd tool
+          npm ci
+          npm run build
+
+      - name: Render PDFs
+        run: |
+          cd content
+          # We run the tool against every MD file in the root
+          for f in *.md; do
+            echo "Processing $f..."
+            node ../tool/dist/cli.js "$f"
+          done
+
+      - name: Upload Results
+        uses: actions/upload-artifact@v4
+        with:
+          name: heirs-pdf-package
+          path: content/*.pdf
+          retention-days: 7
