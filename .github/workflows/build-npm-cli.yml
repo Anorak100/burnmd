@@ -1,44 +1,30 @@
-name: Generate Heirs PDFs
+name: Publish to NPM
 
 on:
-  workflow_dispatch:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
-  render:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout BurnMD (Tool)
+      - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          path: tool
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
 
-      - name: Checkout Heirs (Assets)
-        uses: actions/checkout@v4
-        with:
-          repository: Anorak100/heirs
-          token: ${{ secrets.MY_GH_TOKEN }}
-          path: content
+      - name: Install Dependencies
+        run: npm install
 
-      - name: Build Tool
-        run: |
-          cd tool
-          npm install
-          npm run build
+      - name: Build
+        run: npm run build
 
-      - name: Render PDFs
-        run: |
-          cd content
-          # We run the tool against every MD file in the root
-          for f in *.md; do
-            echo "Processing $f..."
-            node ../tool/dist/cli.js "$f"
-          done
-
-      - name: Upload Results
-        uses: actions/upload-artifact@v4
-        with:
-          name: heirs-pdf-package
-          path: content/*.pdf
-          retention-days: 7
+      - name: Publish to NPM
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
