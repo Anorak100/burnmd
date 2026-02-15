@@ -22,7 +22,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Anorak100/burnmd"
+    "url": "git+https://github.com/Anorak100/burnmd.git"
   },
   "bugs": {
     "url": "https://github.com/Anorak100/burnmd/issues"
@@ -35,8 +35,7 @@
   "dependencies": {
     "commander": "^12.0.0",
     "markdown-it": "^14.1.0",
-"@mdit/plugin-tasklist": "0.12.0"
-,
+    "@mdit/plugin-tasklist": "0.12.0",
     "puppeteer": "^22.6.0"
   },
   "devDependencies": {
@@ -46,6 +45,11 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
   },
-  "keywords": ["markdown", "pdf", "converter", "cli"],
+  "keywords": [
+    "markdown",
+    "pdf",
+    "converter",
+    "cli"
+  ],
   "license": "MIT"
 }
