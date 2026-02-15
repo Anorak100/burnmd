@@ -114,7 +114,7 @@ md.use(tasklist, { disabled: false, label: true });
 }
 
 /**
- * Resolve relative image src paths to file:// URLs.
+ * Resolve relative image src paths to data URIs (Base64).
  */
 function resolveImagePaths(html: string, baseDir: string): string {
     return html.replace(
@@ -124,9 +124,24 @@ function resolveImagePaths(html: string, baseDir: string): string {
             if (/^(https?:\/\/|data:|file:\/\/)/.test(src)) {
                 return match;
             }
+
             const absolutePath = path.resolve(baseDir, src);
-            const fileUrl = `file://${absolutePath.replace(/\\/g, "/")}`;
-            return `${prefix}${fileUrl}${suffix}`;
+
+            if (fs.existsSync(absolutePath)) {
+                try {
+                    const ext = path.extname(absolutePath).slice(1) || "png";
+                    const buffer = fs.readFileSync(absolutePath);
+                    const base64 = buffer.toString("base64");
+                    const dataUri = `data:image/${ext};base64,${base64}`;
+                    return `${prefix}${dataUri}${suffix}`;
+                } catch (error) {
+                    console.warn(`⚠️ Failed to read image: ${absolutePath}`);
+                    return match;
+                }
+            } else {
+                console.warn(`⚠️ Image not found: ${absolutePath}`);
+                return match;
+            }
         }
     );
 }

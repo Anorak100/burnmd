@@ -1,0 +1,11 @@
+# Source
+src/
+tsconfig.json
+
+# IDE
+.vscode/
+
+# Node
+node_modules/
+package-lock.json
+npm-debug.log

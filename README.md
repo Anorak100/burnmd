@@ -1,6 +1,6 @@
 # 🔥 BurnMD
 
-A high-performance, beautifully styled Markdown to PDF converter for Node.js.
+A beautiful Markdown to PDF converter.
 
 ## Features
 
@@ -15,17 +15,11 @@ A high-performance, beautifully styled Markdown to PDF converter for Node.js.
 ### Installation
 
 ```bash
-# Install dependencies
-npm install
-
-# Build the tool
-npm run build
-
-# Link for global usage (optional)
-npm link
+# Install globally via npm
+npm install -g burnmd
 ```
 
-### Usage
+### Usage (CLI)
 
 Convert a markdown file to PDF:
 

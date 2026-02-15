@@ -1,10 +1,31 @@
 {
   "name": "burnmd",
-  "version": "0.1.0",
-  "description": "A beautiful Markdown to PDF converter",
+  "version": "1.0.0",
+  "description": "🔥 BurnMD — A beautiful Markdown to PDF converter",
   "main": "dist/cli.js",
   "bin": {
     "burnmd": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Spectra010s",
+  "contributors": [
+    "Adeloye Adetayo <adeloyeadetayo8@gmail.com>",
+    "Wonuade Martins <wonuademartins@gmail.com>",
+    "Israel Akoteyon <israelakoteyon@gmail.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anorak100/burnmd"
+  },
+  "bugs": {
+    "url": "https://github.com/Anorak100/burnmd/issues"
   },
   "scripts": {
     "build": "tsc",

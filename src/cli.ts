@@ -43,4 +43,8 @@ program
     }
   });
 
+if (process.argv.length <= 2) {
+  program.help();
+}
+
 program.parse();
