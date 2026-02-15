@@ -125,7 +125,7 @@ function resolveImagePaths(html: string, baseDir: string): string {
                 return match;
             }
             const absolutePath = path.resolve(baseDir, src);
-            const fileUrl = `file:///${absolutePath.replace(/\\/g, "/")}`;
+            const fileUrl = `file://${absolutePath.replace(/\\/g, "/")}`;
             return `${prefix}${fileUrl}${suffix}`;
         }
     );
