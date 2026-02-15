@@ -1,6 +1,6 @@
 {
   "name": "burnmd",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "🔥 BurnMD — A beautiful Markdown to PDF converter",
   "main": "dist/cli.js",
   "bin": {
@@ -40,7 +40,6 @@
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.1",
-    "@types/markdown-it-emoji": "^2.0.4",
     "@types/node": "^20.12.7",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
