@@ -1,6 +1,6 @@
 {
   "name": "burnmd",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "🔥 BurnMD — A beautiful Markdown to PDF converter",
   "main": "dist/cli.js",
   "bin": {
